@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🤖 AI Face Recognition Attendance System
 ### Machine Learning Project · LBPH Algorithm · Flask + OpenCV
 
@@ -168,3 +169,6 @@ face_attendance/
 ---
 
 *Built with Python, OpenCV, Flask · LBPH Machine Learning Algorithm*
+=======
+# Face-attendence
+>>>>>>> e2747d7f0a489744360fe290be035806cc5c9eee
