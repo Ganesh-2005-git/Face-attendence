@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FaceAttend · Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#050a0f;--panel:#0b1622;--border:#1a3a5c;
+    --accent:#00d4ff;--accent2:#0088cc;--glow:rgba(0,212,255,.25);
+    --text:#e0f4ff;--muted:#6a9bbf;--error:#ff4d6d;
+  }
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Exo 2',sans-serif;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  /* Animated grid background */
+  body::before{
+    content:'';position:fixed;inset:0;
+    background-image:
+      linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 20s linear infinite;
+  }
+  @keyframes gridMove{to{background-position:40px 40px}}
+
+  /* Floating particles */
+  .particles{position:fixed;inset:0;pointer-events:none}
+  .p{position:absolute;width:2px;height:2px;border-radius:50%;
+     background:var(--accent);animation:float 8s infinite;opacity:0}
+  .p:nth-child(1){left:10%;animation-delay:0s;animation-duration:7s}
+  .p:nth-child(2){left:25%;animation-delay:1.5s;animation-duration:9s}
+  .p:nth-child(3){left:50%;animation-delay:3s;animation-duration:6s}
+  .p:nth-child(4){left:75%;animation-delay:2s;animation-duration:11s}
+  .p:nth-child(5){left:90%;animation-delay:4s;animation-duration:8s}
+  @keyframes float{
+    0%{bottom:-10px;opacity:0}10%{opacity:1}
+    90%{opacity:.5}100%{bottom:110%;opacity:0}
+  }
+
+  .card{
+    position:relative;background:var(--panel);
+    border:1px solid var(--border);border-radius:16px;
+    padding:50px 44px;width:420px;max-width:95vw;
+    box-shadow:0 0 60px var(--glow),0 0 0 1px rgba(0,212,255,.1);
+    animation:cardIn .6s ease both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+
+  .logo{text-align:center;margin-bottom:36px}
+  .logo-icon{
+    width:72px;height:72px;border-radius:50%;
+    border:2px solid var(--accent);margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 30px var(--glow);
+    animation:pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 30px var(--glow)}50%{box-shadow:0 0 50px rgba(0,212,255,.5)}}
+  .logo-icon svg{width:36px;height:36px;color:var(--accent)}
+  .logo h1{font-family:'Orbitron',monospace;font-size:22px;
+    letter-spacing:4px;color:var(--accent);font-weight:700}
+  .logo p{font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+
+  .field{margin-bottom:22px}
+  label{display:block;font-size:11px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  input{
+    width:100%;background:rgba(0,212,255,.04);
+    border:1px solid var(--border);border-radius:8px;
+    padding:13px 16px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;
+    transition:all .3s;outline:none;
+  }
+  input:focus{border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
+  input::placeholder{color:var(--muted)}
+
+  .btn{
+    width:100%;background:linear-gradient(135deg,var(--accent2),var(--accent));
+    border:none;border-radius:8px;padding:14px;
+    font-family:'Orbitron',monospace;font-size:13px;letter-spacing:3px;
+    color:#000;font-weight:700;cursor:pointer;
+    transition:all .3s;margin-top:8px;
+    box-shadow:0 0 20px rgba(0,212,255,.3);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(0,212,255,.5)}
+  .btn:active{transform:translateY(0)}
+
+  .error{
+    background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);
+    border-radius:8px;padding:12px 16px;
+    color:var(--error);font-size:13px;margin-bottom:20px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}
+  .hint span{color:var(--accent)}
+
+  .scan-line{
+    position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    border-radius:16px 16px 0 0;animation:scan 3s ease-in-out infinite;
+  }
+  @keyframes scan{0%,100%{opacity:.4}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="particles">
+  <div class="p"></div><div class="p"></div><div class="p"></div>
+  <div class="p"></div><div class="p"></div>
+</div>
+
+<div class="card">
+  <div class="scan-line"></div>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+        <circle cx="12" cy="13" r="3"/>
+        <path d="M6.5 9.5h.01M17.5 9.5h.01"/>
+      </svg>
+    </div>
+    <h1>FACEATTEND</h1>
+    <p>AI Attendance System</p>
+  </div>
+
+  {% if error %}
+  <div class="error">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="POST">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" autocomplete="off" required/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required/>
+    </div>
+    <button type="submit" class="btn">ACCESS SYSTEM</button>
+  </form>
+
+  <p class="hint">Demo credentials: <span>admin</span> / <span>admin123</span></p>
+</div>
+</body>
+</html>
